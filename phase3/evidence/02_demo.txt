@@ -1,0 +1,20 @@
+checkout_id	cart_id	sku	quantity	price_at_added	current_price	price_change	cart_at_addition	cart_today
+12	12	GRAIN-1KG	10	410.00	450.00	400.00	4100.00	4500.00
+checkout_id	sku	depot	batch_id	units	committed_per_sku	on_hand_now
+12	GRAIN-1KG	I-8 depot	12	6	10	38
+12	GRAIN-1KG	G-11 depot	13	4	10	42
+checkout_id	zone_id	slot_id	depot	booked	unused	slot_status
+12	12	12	I-8 depot	1	21	closed
+12	12	13	G-11 depot	1	22	closed
+order_id	tracking_number	order_status	ordered_units	allocated_units	delivered_units	cancelled_units	unfulfilled_units	shipments	shipment_fees	delivery_total	fee_gap	delivered_pct
+12	TJ-7012	delivered	10	10	10	0	0	2	60.00	60.00	0.00	100.0
+order_id	grand_total	paid	credited	retained	charge_error
+12	4160.00	4160.00	0.00	4160.00	0.00
+checkout_id	cart_id	sku	quantity	price_at_added	current_price	price_change	cart_at_addition	cart_today
+3	3	THREADLINE-M	2	1200.00	1240.00	80.00	2400.00	2480.00
+order_id	grand_total	paid	credited	retained	charge_error
+3	2520.00	2520.00	1200.00	1320.00	0.00
+order_id	tracking_number	order_status	ordered_units	allocated_units	delivered_units	cancelled_units	unfulfilled_units	shipments	shipment_fees	delivery_total	fee_gap	delivered_pct
+11	TJ-7011	partial	4	4	3	1	0	1	120.00	120.00	0.00	75.0
+order_id	grand_total	paid	credited	retained	charge_error
+11	2480.00	2480.00	590.00	1890.00	0.00
