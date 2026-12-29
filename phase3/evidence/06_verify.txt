@@ -1,0 +1,2 @@
+phase3	result_checks	rejected_writes	capacity_boundary	stock_rollback
+PASS	9	7	PASS	PASS

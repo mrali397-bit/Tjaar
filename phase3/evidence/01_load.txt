@@ -1,0 +1,25 @@
+base_tables	sample_rows	smallest_table	short_tables
+55	793	10	0
+sample_check	violations
+customer checkout	0
+catalog coverage	0
+warehouse movements	0
+checkout stock	0
+transfer source	0
+delivery address and version	0
+capacity	0
+order completeness	0
+shipment route	0
+shipment source	0
+fulfilled units	0
+delivery charges	0
+payment settlement	0
+physical returns	0
+refund ownership	0
+refund quantities and prices	0
+accepted units	0
+refund total	0
+refund settlement	0
+payment ceiling	0
+phase3	result_checks	rejected_writes	capacity_boundary	stock_rollback
+PASS	9	7	PASS	PASS

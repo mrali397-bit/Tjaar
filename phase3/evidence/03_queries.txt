@@ -1,0 +1,62 @@
+cart_id	account_id	units	original_pkr	current_pkr	change_pkr
+12	12	10	4100.00	4500.00	400.00
+2	2	4	3360.00	3520.00	160.00
+5	5	4	1120.00	1280.00	160.00
+8	8	4	3800.00	3960.00	160.00
+11	11	4	2440.00	2600.00	160.00
+cart_id	line_count	units	original_pkr	current_pkr	last_expiry
+13	2	2	2440.00	2480.00	2026-12-08 09:45:00
+cart_id	added_units	added_lines	status	volume_rank
+13	2	2	abandoned	1
+checkout_id	item_id	requested	depots	committed	shortfall
+12	12	10	2	10	0
+item_id	name	physical_quantity	sellable_quantity	reorder_level	headroom	supply_rank
+12	G-11 depot	42	42	21	21	1
+12	I-8 depot	38	38	20	18	2
+batch_id	warehouse_id	held	shipped	still_held
+12	12	6	6	0
+13	11	4	4	0
+checkout_id	zone_id	priority_at_check	preference	selected
+1	1	1	1	1
+1	2	2	2	0
+checkout_id	zone_id	slots	depots	places
+12	12	2	G-11 depot,I-8 depot	2
+zone_id	windows_scheduled	capacity	confirmed	confirmed_pct
+1	1	11	1	9.09
+2	1	12	1	8.33
+3	1	13	1	7.69
+4	1	14	1	7.14
+5	1	15	1	6.67
+6	1	16	1	6.25
+7	1	17	1	5.88
+8	1	18	1	5.56
+9	1	19	1	5.26
+10	1	20	1	5.00
+11	1	21	1	4.76
+12	2	45	2	4.44
+order_id	parcels	split_fee	delivery_total	fee_error	grand_total
+12	2	60.00	60.00	0.00	4160.00
+order_id	product_name_snapshot	ordered_quantity	delivered	cancelled	unresolved	net_unit_pkr
+11	Sunflower oil	4	3	1	0	590.00
+order_id	tracking_number	estimated_delivery_at	missing	affected_lines
+11	PK-9011	2026-12-09 12:30:00	1	1
+refund_id	order_id	route	units	actual_pkr	expected_pkr
+1	1	return	1	680.00	680.00
+2	2	return	1	820.00	820.00
+3	3	return	1	1200.00	1200.00
+4	4	return	1	1540.00	1540.00
+5	5	return	1	260.00	260.00
+6	6	return	1	580.00	580.00
+7	7	return	1	450.00	450.00
+8	8	return	1	930.00	930.00
+9	9	return	1	320.00	320.00
+10	10	return	1	770.00	770.00
+11	11	cancellation	1	590.00	590.00
+order_id	tracking_number	paid	credited	retained	net_rank
+12	TJ-7012	4160.00	0.00	4160.00	1
+4	TJ-7004	4680.00	1540.00	3140.00	2
+8	TJ-7008	3780.00	930.00	2850.00	3
+2	TJ-7002	3380.00	820.00	2560.00	4
+11	TJ-7011	2480.00	590.00	1890.00	5
+order_id	failed_attempt	amount	first_recovery	seconds_waited
+8	PAY-FAIL-8	3780.00	2026-12-08 10:06:00	60

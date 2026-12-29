@@ -1,0 +1,52 @@
+experiment
+ix_cart_added
+EXPLAIN
+-> Group aggregate: sum(cartitem.quantity)  (cost=1.81 rows=1.25) (actual time=0.118..0.118 rows=1 loops=1)
+    -> Filter: ((cartitem.added_at >= TIMESTAMP'2026-12-08 09:15:00') and (cartitem.added_at < TIMESTAMP'2026-12-08 09:25:00'))  (cost=1.65 rows=1.56) (actual time=0.106..0.109 rows=2 loops=1)
+        -> Index scan on CartItem using cart_id  (cost=1.65 rows=14) (actual time=0.0913..0.0968 rows=14 loops=1)
+
+EXPLAIN
+-> Table scan on <temporary>  (actual time=0.883..0.883 rows=1 loops=1)
+    -> Aggregate using temporary table  (actual time=0.88..0.88 rows=1 loops=1)
+        -> Filter: ((cartitem.added_at >= TIMESTAMP'2026-12-08 09:15:00') and (cartitem.added_at < TIMESTAMP'2026-12-08 09:25:00'))  (cost=0.661 rows=2) (actual time=0.0396..0.0554 rows=2 loops=1)
+            -> Covering index range scan on CartItem using ix_cart_added over ('2026-12-08 09:15:00' <= added_at < '2026-12-08 09:25:00')  (cost=0.661 rows=2) (actual time=0.0363..0.0514 rows=2 loops=1)
+
+experiment
+ix_movement_reference
+EXPLAIN
+-> Filter: ((inventorymovement.`reference` = 'TJ-7012') and (inventorymovement.movement_type in ('hold','sale')))  (cost=4.25 rows=1) (actual time=0.0713..0.078 rows=4 loops=1)
+    -> Table scan on InventoryMovement  (cost=4.25 rows=40) (actual time=0.028..0.0546 rows=40 loops=1)
+
+EXPLAIN
+-> Filter: ((inventorymovement.`reference` = 'TJ-7012') and (inventorymovement.movement_type in ('hold','sale')))  (cost=1.11 rows=4) (actual time=0.0143..0.0233 rows=4 loops=1)
+    -> Covering index range scan on InventoryMovement using ix_movement_reference over (reference = 'TJ-7012' AND movement_type = 'hold') OR (reference = 'TJ-7012' AND movement_type = 'sale')  (cost=1.11 rows=4) (actual time=0.0131..0.0205 rows=4 loops=1)
+
+experiment
+ix_slot_start
+EXPLAIN
+-> Filter: ((deliveryslot.starts_at >= TIMESTAMP'2026-12-09 00:00:00') and (deliveryslot.starts_at < TIMESTAMP'2026-12-10 00:00:00'))  (cost=1.55 rows=1.44) (actual time=0.0205..0.0263 rows=13 loops=1)
+    -> Table scan on DeliverySlot  (cost=1.55 rows=13) (actual time=0.0189..0.0226 rows=13 loops=1)
+
+EXPLAIN
+-> Filter: ((deliveryslot.starts_at >= TIMESTAMP'2026-12-09 00:00:00') and (deliveryslot.starts_at < TIMESTAMP'2026-12-10 00:00:00'))  (cost=1.55 rows=13) (actual time=0.0122..0.0174 rows=13 loops=1)
+    -> Covering index scan on DeliverySlot using ix_slot_start  (cost=1.55 rows=13) (actual time=0.0107..0.0137 rows=13 loops=1)
+
+experiment
+ix_shipment_status_due
+EXPLAIN
+-> Filter: ((shipment.shipment_status = 'partial') and (shipment.estimated_delivery_at >= TIMESTAMP'2026-12-09 00:00:00') and (shipment.estimated_delivery_at < TIMESTAMP'2026-12-10 00:00:00'))  (cost=1.55 rows=1) (actual time=0.0259..0.0291 rows=1 loops=1)
+    -> Table scan on Shipment  (cost=1.55 rows=13) (actual time=0.021..0.0257 rows=13 loops=1)
+
+EXPLAIN
+-> Filter: ((shipment.shipment_status = 'partial') and (shipment.estimated_delivery_at >= TIMESTAMP'2026-12-09 00:00:00') and (shipment.estimated_delivery_at < TIMESTAMP'2026-12-10 00:00:00'))  (cost=0.46 rows=1) (actual time=0.0099..0.012 rows=1 loops=1)
+    -> Covering index range scan on Shipment using ix_shipment_status_due over (shipment_status = 'partial' AND '2026-12-09 00:00:00' <= estimated_delivery_at < '2026-12-10 00:00:00')  (cost=0.46 rows=1) (actual time=0.0087..0.0107 rows=1 loops=1)
+
+experiment
+ix_payment_result_time
+EXPLAIN
+-> Filter: ((paymenttransaction.result = 'failed') and (paymenttransaction.occurred_at >= TIMESTAMP'2026-12-08 00:00:00') and (paymenttransaction.occurred_at < TIMESTAMP'2026-12-09 00:00:00'))  (cost=1.55 rows=1) (actual time=0.0249..0.0259 rows=1 loops=1)
+    -> Table scan on PaymentTransaction  (cost=1.55 rows=13) (actual time=0.0168..0.0226 rows=13 loops=1)
+
+EXPLAIN
+-> Filter: ((paymenttransaction.result = 'failed') and (paymenttransaction.occurred_at >= TIMESTAMP'2026-12-08 00:00:00') and (paymenttransaction.occurred_at < TIMESTAMP'2026-12-09 00:00:00'))  (cost=0.46 rows=1) (actual time=0.0089..0.0111 rows=1 loops=1)
+    -> Covering index range scan on PaymentTransaction using ix_payment_result_time over (result = 'failed' AND '2026-12-08 00:00:00' <= occurred_at < '2026-12-09 00:00:00')  (cost=0.46 rows=1) (actual time=0.0077..0.0099 rows=1 loops=1)
